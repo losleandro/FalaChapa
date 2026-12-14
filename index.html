@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Painel de Patrimônio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="eyebrow">CONSULTA DE PATRIMÔNIO</div>
+      <div class="status"><span class="dot"></span><span id="statusText">BASE LOCAL</span></div>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <div id="tipo" class="tipo">AGUARDANDO LEITURA</div>
+      <div id="numero" class="numero">---</div>
+      <div id="detalhe" class="detalhe">Escaneie um código ou digite Série/Chapa</div>
+    </section>
+
+    <section class="controls">
+      <button id="scanBtn" class="primary">▦ &nbsp; LER CÓDIGO DE BARRAS</button>
+      <div id="readerWrap" class="reader-wrap hidden">
+        <div id="reader"></div>
+        <button id="stopBtn" class="secondary">Parar câmera</button>
+        <p class="hint">Aponte a câmera traseira para o código de barras.</p>
+      </div>
+
+      <form id="searchForm">
+        <label for="codeInput">CONSULTA MANUAL</label>
+        <div class="input-row">
+          <input id="codeInput" autocomplete="off" autocapitalize="characters" placeholder="Digite Série ou Chapa">
+          <button type="submit" class="search">BUSCAR</button>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button id="soundBtn" class="secondary">🔊 Voz ligada</button>
+        <label class="secondary file-label">Atualizar Excel
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv">
+        </label>
+      </div>
+      <div id="message" class="message"></div>
+    </section>
+
+    <section class="history">
+      <div class="history-title">ÚLTIMAS CONSULTAS <button id="clearHistory">Limpar</button></div>
+      <ol id="historyList"><li class="empty">Nenhuma consulta ainda</li></ol>
+    </section>
+    <footer><span id="count">350 registros carregados</span><span id="offlineLabel">Pronto para uso</span></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/index.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

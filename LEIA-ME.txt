@@ -1,0 +1,20 @@
+PAINEL DE PATRIMÔNIO — iPhone
+
+Conteúdo:
+- Base inicial extraída de dados.xlsx (350 registros)
+- Pesquisa nos campos SERIE e CHAPA
+- Leitura de código de barras pela câmera
+- Painel grande, voz e histórico
+- Importação de nova planilha Excel ou CSV
+- PWA com cache para uso offline
+
+IMPORTANTE — instalação e limitações do iPhone:
+1. Publique todos os arquivos desta pasta em um endereço HTTPS (por exemplo, hospedagem estática).
+2. Abra o endereço no Safari do iPhone enquanto estiver conectado à internet.
+3. Permita o acesso à câmera quando solicitado e teste a leitura.
+4. No Safari, toque em Compartilhar > Adicionar à Tela de Início.
+5. Abra pelo ícone e aguarde os arquivos e bibliotecas carregarem antes de testar sem internet.
+
+A câmera no iPhone exige contexto seguro (HTTPS ou localhost). A primeira abertura precisa de internet para baixar a biblioteca de leitura e o leitor de Excel; depois o Service Worker tenta manter esses recursos em cache.
+O arquivo de dados inicial está embutido em dados.json. Atualizações feitas pelo botão Atualizar Excel ficam salvas localmente no navegador/dispositivo.
+A voz depende da disponibilidade de síntese de fala do iOS e pode variar conforme idioma/voz configurados.
