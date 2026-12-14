@@ -91,28 +91,53 @@ $("fileInput").addEventListener("change",async e=>{
   e.target.value="";
 });
 async function iniciarCamera(){
-  if(!window.ZXingBrowser){mensagem("Leitor de câmera não carregado. Abra o app conectado à internet uma vez.","error");return;}
+  if(!window.Html5Qrcode){
+    mensagem("Biblioteca da câmera não carregada. Atualize a página com internet e tente novamente.","error");
+    return;
+  }
+  $("readerWrap").classList.remove("hidden");
+  $("scanBtn").textContent="CÂMERA ATIVA";
   try{
-    $("readerWrap").classList.remove("hidden");
-    $("scanBtn").textContent="CÂMERA ATIVA";
-    codeReader=new ZXingBrowser.BrowserMultiFormatReader();
-    controlsCamera=await codeReader.decodeFromVideoDevice(
-      undefined,"reader",(result,error,controls)=>{
-        if(result){
-          const code=result.getText();
-          consultar(code,"CÂMERA");
-          pararCamera();
-        }
-      }
+    codeReader = new Html5Qrcode("reader");
+    const cameras = await Html5Qrcode.getCameras();
+    if(!cameras || !cameras.length) throw new Error("Nenhuma câmera encontrada.");
+    const camera = cameras.find(c=>/back|rear|environment|traseira/i.test(c.label)) || cameras[cameras.length-1];
+    await codeReader.start(
+      camera.id,
+      {
+        fps: 10,
+        qrbox: (w,h)=>({width:Math.min(Math.floor(w*0.88),420),height:Math.min(Math.floor(h*0.35),180)}),
+        aspectRatio: 1.5,
+        formatsToSupport: [
+          Html5QrcodeSupportedFormats.CODE_128,
+          Html5QrcodeSupportedFormats.CODE_39,
+          Html5QrcodeSupportedFormats.EAN_13,
+          Html5QrcodeSupportedFormats.EAN_8,
+          Html5QrcodeSupportedFormats.UPC_A,
+          Html5QrcodeSupportedFormats.UPC_E,
+          Html5QrcodeSupportedFormats.ITF,
+          Html5QrcodeSupportedFormats.CODABAR,
+          Html5QrcodeSupportedFormats.QR_CODE
+        ]
+      },
+      decodedText=>{
+        consultar(decodedText,"CÂMERA");
+        pararCamera();
+      },
+      ()=>{}
     );
   }catch(e){
-    mensagem("Não foi possível abrir a câmera. Verifique a permissão e use HTTPS.","error");
-    pararCamera();
+    mensagem("Não foi possível iniciar a câmera. Autorize o Safari a acessar a câmera e tente novamente. "+(e.message||""),"error");
+    await pararCamera();
   }
 }
-function pararCamera(){
-  try{if(controlsCamera) controlsCamera.stop();}catch(e){}
-  controlsCamera=null;
+async function pararCamera(){
+  try{
+    if(codeReader && codeReader.isScanning) await codeReader.stop();
+    if(codeReader) await codeReader.clear();
+  }catch(e){}
+  codeReader=null;
+  $("reader").innerHTML="";
   $("readerWrap").classList.add("hidden");
   $("scanBtn").textContent="▦  LER CÓDIGO DE BARRAS";
 }

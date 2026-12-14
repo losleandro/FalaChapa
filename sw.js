@@ -1,4 +1,4 @@
-const CACHE="painel-patrimonio-v1";
+const CACHE="falachapa-v2";
 const ASSETS=["./","./index.html","./style.css","./app.js","./dados.json","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
